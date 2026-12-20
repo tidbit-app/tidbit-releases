@@ -9,26 +9,27 @@ const privacySections = [
   { id: "overview", title: "1. Privacy Commitment & Principles" },
   { id: "data-collection", title: "2. Information We Collect & Sources" },
   { id: "google-user-data", title: "3. Google API Services & OAuth Limited Use" },
-  { id: "data-usage", title: "4. How We Use Information" },
-  { id: "permissions", title: "5. Device Permissions (Camera, Mic, Notifications)" },
-  { id: "ai-privacy", title: "6. Bud AI Tutor & Data Processing" },
-  { id: "local-storage", title: "7. Local Storage & Device Encryption" },
-  { id: "third-parties", title: "8. Infrastructure & Sub-Processors" },
-  { id: "no-tracking", title: "9. Zero Ad Trackers & Data Brokers" },
-  { id: "children", title: "10. Children's Privacy (COPPA & Global Standards)" },
-  { id: "rights", title: "11. Your Privacy Rights (GDPR, CCPA, India DPDP)" },
-  { id: "retention", title: "12. Data Retention Schedules & Scheduled Erasure" },
-  { id: "security", title: "13. Security Safeguards & Isolation Standards" },
-  { id: "updates", title: "14. Policy Revisions & Notifications" },
-  { id: "contact", title: "15. Contact Information & Data Protection" },
+  { id: "analytics", title: "4. Analytics, Crash Diagnostics & Consent Mode v2" },
+  { id: "permissions", title: "5. Device Permissions" },
+  { id: "ai-voice-privacy", title: "6. Bud AI, Voice Streaming & Web Search" },
+  { id: "local-storage", title: "7. Local Storage & Encryption Status" },
+  { id: "messaging-security", title: "8. Community Chat & Messaging Architecture" },
+  { id: "third-parties", title: "9. Infrastructure & Sub-Processors" },
+  { id: "affiliate", title: "10. Affiliate Links & Zero Ad Tracking" },
+  { id: "children", title: "11. Students & Children's Privacy (13+ / DPDP / GDPR)" },
+  { id: "rights", title: "12. Your Privacy Rights & Data Controls" },
+  { id: "retention", title: "13. Data Retention & Account Deletion" },
+  { id: "security", title: "14. Security Safeguards" },
+  { id: "updates", title: "15. Policy Revisions" },
+  { id: "contact", title: "16. Contact & Grievance Officer" },
 ];
 
 export function PrivacyPolicy({ onBackToHome }: PrivacyPolicyProps) {
   return (
     <LegalLayout
       title="Privacy Policy"
-      subtitle="How TidBit collects, protects, and respects your personal information across our distraction-free educational ecosystem."
-      effectiveDate="Effective Date: 22nd November, 2026"
+      subtitle="An accurate, plain-language explanation of what TidBit collects, which services process it, and how your choices are enforced across our 13+ educational ecosystem."
+      effectiveDate="Effective Date: 20th December, 2026"
       sections={privacySections}
       onBackToHome={onBackToHome}
     >
@@ -38,84 +39,78 @@ export function PrivacyPolicy({ onBackToHome }: PrivacyPolicyProps) {
           1. Privacy Commitment & Principles
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          At TidBit ("the Platform", "we", "our", or "us"), we believe that education should be focused, private, and free from algorithmic dopamine manipulation or data exploitation. Our platform is built from the ground up on core privacy principles:
+          At TidBit, operated by <strong>[Legal Entity Name — fill before public launch]</strong> ("TidBit", "we", "our", or "us"), we build focused educational tools without commercial advertising networks or data brokers. Our privacy architecture follows four core principles:
         </p>
         <ul className="space-y-2 text-xs sm:text-[13px] text-neutral-700">
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Zero Advertising & Zero Profiling:</strong> We do not host third-party commercial advertisements, advertising identifiers (such as Google AAID), behavioral trackers, or data-broker SDKs. We never sell, rent, or trade your personal information.</span>
+            <span><strong>Zero Advertising & No Data Sales:</strong> TidBit contains no third-party ad networks, no ad personalization, and no data-broker SDKs. We never sell, rent, or trade your personal data.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Purpose-Bound Data Minimization:</strong> We only collect information strictly required to authenticate your account, synchronize your learning streaks, deliver educational content, and protect our community from abuse.</span>
+            <span><strong>Strict Under-18 Protection:</strong> TidBit is designed for students aged <strong>13 and older</strong>. For learners aged 13–17, usage analytics and behavioral tracking are kept strictly OFF automatically in accordance with Section 9(3) of India's Digital Personal Data Protection (DPDP) Act, 2023.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Local-First Sovereignty:</strong> Your personal study notes, voice memos, offline book downloads, and local reader highlights reside encrypted directly on your device.</span>
+            <span><strong>Opt-In Analytics for Adults (18+):</strong> Optional Firebase usage analytics are disabled by default and only enabled if an adult user explicitly opts in.</span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
+            <span><strong>Transparency First:</strong> Every external service, device permission, and affiliate link used by the app is disclosed below.</span>
           </li>
         </ul>
       </section>
 
       <hr className="border-neutral-200/80 my-6" />
 
-      {/* 2. Information We Collect & Sources */}
+      {/* 2. Information We Collect */}
       <section id="data-collection" className="scroll-mt-24 space-y-3">
         <h2 className="text-base sm:text-lg font-bold text-neutral-900 font-display">
           2. Information We Collect & Sources
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          We collect and process the following categories of information strictly to provide and secure our educational services:
+          Depending on which features you use, we collect and process:
         </p>
         <ul className="space-y-2.5 text-xs sm:text-[13px] text-neutral-700">
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Account Identity & Credentials:</strong> When you register via email or Google Sign-In, we collect your unique user identifier (UUID), email address, username, chosen display name, optional profile biography, date of birth, and gender (used strictly to personalize educational grade-level and cognitive recommendations). For email sign-ups, salted password hashes (Argon2/bcrypt) are processed securely via Supabase Auth; plaintext passwords are never visible to or stored on our servers.</span>
+            <span><strong>Account Identity & Profile Data:</strong> Unique user ID (UUID), email address, username, display name, bio, avatar image, date of birth (used for age-tier privacy enforcement and age-appropriate experience), and optional gender. Passwords are handled directly by Supabase Auth using salted hashes and are never stored in plaintext.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Learning Interests & Educational Preferences:</strong> Topic categories selected during onboarding (e.g., Science, Computer Science, Philosophy, Mathematics, History) and optional profile theme preferences.</span>
+            <span><strong>Learning Preferences & Activity:</strong> Selected study topics, reading progress, bookmarks, highlights, quiz scores, streak history, and saved content.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>User-Generated Educational Content:</strong> Educational micro-lesson reels, text overlays, captions, bookmarks, comments, post likes, study collections, and direct community messages sent through in-app chat.</span>
+            <span><strong>User-Generated Content & Reports:</strong> Reels, images, captions, comments, likes, follows, direct chat messages/attachments, and issue reports (including optional screenshots or gallery images you attach when submitting a bug/book report).</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Security & Device Integrity Telemetry:</strong> Device manufacturer, hardware model, Android OS version, SDK level, language, approximate geographic region (country/time zone derived from IP address for regional caching), and authentication timestamps. This is maintained strictly in an encrypted multi-device session record to alert you to unrecognized logins and prevent account takeovers.</span>
+            <span><strong>Device, Network & Session Security Data:</strong> Device manufacturer, model, Android version, app version, locale, IP address / approximate region, and authentication timestamps stored in our session table to help detect unauthorized logins and protect accounts.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>What We Do NOT Collect:</strong> We do NOT collect continuous GPS background locations, device contacts, address books, SMS messages, call logs, biometric identifiers, or financial payment details.</span>
+            <span><strong>Crash & Diagnostics Data:</strong> Stack traces, device/OS metadata, and sanitized non-fatal error context collected via Firebase Crashlytics (which you can disable in <em>Settings &rarr; Data &amp; Privacy</em>).</span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
+            <span><strong>What We Do NOT Collect:</strong> Continuous background GPS location, device contacts, SMS messages, call logs, or biometric identifiers.</span>
           </li>
         </ul>
       </section>
 
       <hr className="border-neutral-200/80 my-6" />
 
-      {/* 3. Google API Services & OAuth Limited Use */}
+      {/* 3. Google OAuth */}
       <section id="google-user-data" className="scroll-mt-24 space-y-3">
         <h2 className="text-base sm:text-lg font-bold text-neutral-900 font-display">
-          3. Google API Services & OAuth User Data Policy
+          3. Google API Services & OAuth Limited Use
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          TidBit provides users with the option to register and sign in seamlessly using <strong>Google Sign-In</strong> (Google Identity Services / Android Credential Manager).
+          When you sign in with <strong>Google Sign-In</strong> (Android Credential Manager / OAuth 2.0), we request only basic identity scopes (<code>openid</code>, <code>userinfo.email</code>, and <code>userinfo.profile</code>) strictly to authenticate your account and populate your profile name and avatar.
         </p>
-        <div className="rounded-lg bg-neutral-50 border border-neutral-200/80 p-3.5 space-y-2 text-xs sm:text-[13px] text-neutral-800">
-          <p className="font-semibold text-neutral-900">
-            Google OAuth Scopes Requested:
-          </p>
-          <ul className="list-disc list-inside space-y-1 text-neutral-700">
-            <li><code>openid</code>: To verify your identity cryptographically.</li>
-            <li><code>.../auth/userinfo.email</code>: To access your primary Google account email address.</li>
-            <li><code>.../auth/userinfo.profile</code>: To access your public Google name and profile avatar photo.</li>
-          </ul>
-        </div>
-        <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          <strong>Use of Google User Data:</strong> We access your Google account information solely to create your account, authenticate subsequent sessions, and populate your educational profile name and avatar.
-        </p>
-        <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700 font-medium text-neutral-900">
-          <strong>Google Limited Use Compliance Statement:</strong><br />
-          TidBit's use and transfer to any other app of information received from Google APIs adheres to the{" "}
+        <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-900 font-medium">
+          TidBit's use and transfer of information received from Google APIs adheres to the{" "}
           <a
             href="https://developers.google.com/terms/api-services-user-data-policy"
             target="_blank"
@@ -124,54 +119,36 @@ export function PrivacyPolicy({ onBackToHome }: PrivacyPolicyProps) {
           >
             Google API Services User Data Policy
           </a>
-          , including the Limited Use requirements. Specifically:
+          , including the Limited Use requirements. We never sell Google user data, never use it for advertising or retargeting, and never use it to train generalized AI/ML models.
         </p>
-        <ul className="space-y-1.5 text-xs sm:text-[13px] text-neutral-700">
-          <li className="flex items-start gap-2.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span>We do not sell Google user data to any third parties or data brokers.</span>
-          </li>
-          <li className="flex items-start gap-2.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span>We do not use or transfer Google user data for serving advertisements, personalized marketing, or retargeting.</span>
-          </li>
-          <li className="flex items-start gap-2.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span>We do not use Google user data to train, fine-tune, or improve generalized artificial intelligence (AI) or machine learning (ML) models.</span>
-          </li>
-          <li className="flex items-start gap-2.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span>Human access to Google user data is strictly prohibited unless required for critical security investigations, explicit user support requests, or compliance with applicable law.</span>
-          </li>
-        </ul>
       </section>
 
       <hr className="border-neutral-200/80 my-6" />
 
-      {/* 4. How We Use Information */}
-      <section id="data-usage" className="scroll-mt-24 space-y-3">
+      {/* 4. Analytics & Consent Mode v2 */}
+      <section id="analytics" className="scroll-mt-24 space-y-3">
         <h2 className="text-base sm:text-lg font-bold text-neutral-900 font-display">
-          4. How We Use Information
+          4. Analytics, Crash Diagnostics & Consent Mode v2
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          All collected information is used solely for legitimate educational and technical operations:
+          TidBit integrates <strong>Google Firebase Analytics</strong> and <strong>Firebase Crashlytics</strong> with strict default-off controls configured at the Android manifest level (all consent signals default to <code>DENIED</code>):
         </p>
         <ul className="space-y-2 text-xs sm:text-[13px] text-neutral-700">
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span>Authenticating login sessions, maintaining secure token rotation, and preventing unauthorized account access.</span>
+            <span><strong>Advertising Signals Permanently Denied:</strong> <code>AD_STORAGE</code>, <code>AD_USER_DATA</code>, and <code>AD_PERSONALIZATION</code> are permanently set to <code>DENIED</code> for all users regardless of age.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span>Delivering responsive educational video feeds, progressive cache chunks, and synchronized daily study streaks.</span>
+            <span><strong>Under-18 & Unknown Age Users:</strong> <code>ANALYTICS_STORAGE</code> remains strictly <code>DENIED</code>, analytics collection is disabled, and any cached analytics identifier is reset. Users under 18 are never prompted to opt in.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span>Generating context-aware flashcards, quizzes, and concept summaries via the Bud AI Study Assistant in response to your direct prompts.</span>
+            <span><strong>Adult Users (18+):</strong> Adults receive an optional consent prompt for anonymous usage analytics (<code>ANALYTICS_STORAGE</code> only) and can turn it off or withdraw consent anytime in <em>Settings &rarr; Data &amp; Privacy</em>.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span>Delivering transactional security alerts, password resets, and critical account lifecycle notices.</span>
+            <span><strong>Crash Diagnostics:</strong> Crashlytics reports can be turned on or off independently in <em>Settings &rarr; Data &amp; Privacy</em>.</span>
           </li>
         </ul>
       </section>
@@ -181,226 +158,298 @@ export function PrivacyPolicy({ onBackToHome }: PrivacyPolicyProps) {
       {/* 5. Device Permissions */}
       <section id="permissions" className="scroll-mt-24 space-y-3">
         <h2 className="text-base sm:text-lg font-bold text-neutral-900 font-display">
-          5. Device Permissions (Camera, Microphone, Notifications)
+          5. Device Permissions
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          The TidBit Android application requests access to hardware features strictly upon user request:
+          The Android application requests the following sensitive permissions strictly when needed for user-initiated features:
         </p>
         <ul className="space-y-2 text-xs sm:text-[13px] text-neutral-700">
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Camera (<code>android.permission.CAMERA</code>):</strong> Used only when you explicitly open the Creator Studio camera to record an educational micro-lesson reel. The camera is never accessed in the background.</span>
+            <span><strong>Camera (<code>android.permission.CAMERA</code>):</strong> Only when you open the Creator Studio or in-chat camera to capture photo/video content. Never used in the background.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Microphone (<code>android.permission.RECORD_AUDIO</code>):</strong> Used only when you record a video reel with audio, speak to the Bud AI Voice Coach, or record an in-chat voice message. Audio recording terminates immediately when you release the record button.</span>
+            <span><strong>Microphone (<code>android.permission.RECORD_AUDIO</code>):</strong> Only when recording video reels with audio, sending chat voice notes, recording voice memos, or speaking during Bud Voice Mode / TidCall sessions.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Notifications (<code>android.permission.POST_NOTIFICATIONS</code>):</strong> Used to deliver optional daily study streak reminders, background video upload statuses, and real-time chat messages. You can disable notifications at any time in Android system settings.</span>
+            <span><strong>Microphone Foreground Service (<code>android.permission.FOREGROUND_SERVICE_MICROPHONE</code>):</strong> Used to keep an active, user-initiated live voice study call (TidCall) running cleanly with a visible ongoing notification while you switch screens.</span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
+            <span><strong>Notifications (<code>android.permission.POST_NOTIFICATIONS</code>):</strong> Used for optional study reminders, upload statuses, active call notifications, and chat alerts.</span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
+            <span><strong>Install Packages (<code>android.permission.REQUEST_INSTALL_PACKAGES</code>):</strong> Used solely in direct sideloaded beta builds to support optional in-app APK update testing. This permission is not required for standard Google Play distribution and will be removed from Google Play builds.</span>
           </li>
         </ul>
       </section>
 
       <hr className="border-neutral-200/80 my-6" />
 
-      {/* 6. Bud AI Tutor & Data Processing */}
-      <section id="ai-privacy" className="scroll-mt-24 space-y-3">
+      {/* 6. AI, Voice & Web Search */}
+      <section id="ai-voice-privacy" className="scroll-mt-24 space-y-3">
         <h2 className="text-base sm:text-lg font-bold text-neutral-900 font-display">
-          6. Bud AI Tutor & Data Processing
+          6. Bud AI, Voice Streaming & Web Search
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          When you request concept explanations, flashcards, or quiz assessments from the Bud AI Tutor:
+          When you interact with Bud AI Tutor, TidCall / Bud Voice Mode, or neural audiobook narration:
         </p>
         <ul className="space-y-2 text-xs sm:text-[13px] text-neutral-700">
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Encrypted In-Transit:</strong> Prompts are routed through our secure Supabase Edge Function gateway over TLS 1.3 to inference endpoints (Mistral AI).</span>
+            <span><strong>Text &amp; Image Prompts (Mistral AI):</strong> Authenticated requests are routed over HTTPS/TLS through our Supabase Edge Functions gateway to Mistral AI for generating explanations, quizzes, and summaries. Please avoid sharing sensitive personal details (passwords, government IDs, health records) inside AI prompts.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Stateless Inference & Zero Model Training:</strong> Your private questions and study interactions are never used to train public foundation models or shared with third-party LLM providers for commercial training.</span>
+            <span><strong>Microphone Audio &amp; Narration (Deepgram):</strong> During live voice coaching (Bud Voice Mode / TidCall), your microphone audio is streamed over TLS via our gateway to Deepgram for real-time speech-to-text and text-to-speech playback. Deepgram is also used to synthesize audiobook narration audio.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Ephemeral Context:</strong> Once your structured quiz or takeaway is formulated and delivered to your device, inference context tokens are purged.</span>
+            <span><strong>Optional Web Grounding (Tavily):</strong> When a study question requires up-to-date public web references, your search query (not your account profile) may be sent to Tavily via our Edge Function gateway.</span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
+            <span><strong>Data Retention &amp; Training:</strong> Processing by third-party AI and voice providers is also governed by each provider's API data-processing terms. We instruct API calls not to retain private prompts for model training where provider tiers support it; however, third-party operational logs may apply for abuse prevention.</span>
           </li>
         </ul>
       </section>
 
       <hr className="border-neutral-200/80 my-6" />
 
-      {/* 7. Local Storage & Device Encryption */}
+      {/* 7. Local Storage */}
       <section id="local-storage" className="scroll-mt-24 space-y-3">
         <h2 className="text-base sm:text-lg font-bold text-neutral-900 font-display">
-          7. Local Storage & Device Encryption
+          7. Local Storage &amp; Encryption Status
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          TidBit uses the Android Keystore system and <code>EncryptedSharedPreferences</code> (AES-256 GCM) for local token persistence. Offline book files, cached audio narrations, and local study notes reside exclusively within app-sandboxed directories that are cryptographically isolated from other applications on your device.
+          Authentication tokens, sensitive drafts, local study notes (<code>yaad_glass_notes.json</code>), AI chat/call history stores (<code>tid_chat_history.json</code>, <code>tid_call_history.json</code>), and peer chat key pins are encrypted on device using the Android Keystore (AES-256-GCM) with atomic writes, and fail closed if the keystore is unavailable.
+        </p>
+        <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
+          Other local app artifacts — including downloaded books, cached audio, and journal entries (<code>journal_data_v1</code>) — remain inside Android's private app sandbox (isolated from other apps) and are excluded from Android Auto Backup and device-to-device transfer via our backup extraction rules.
         </p>
       </section>
 
       <hr className="border-neutral-200/80 my-6" />
 
-      {/* 8. Infrastructure & Sub-Processors */}
-      <section id="third-parties" className="scroll-mt-24 space-y-3">
+      {/* 8. Community Chat */}
+      <section id="messaging-security" className="scroll-mt-24 space-y-3">
         <h2 className="text-base sm:text-lg font-bold text-neutral-900 font-display">
-          8. Infrastructure & Sub-Processors
+          8. Community Chat &amp; Messaging Architecture
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          We work with trusted infrastructure providers governed by binding Data Processing Agreements (DPAs) with strict confidentiality and security commitments:
+          Direct messaging is hosted on a dedicated <strong>Supabase Project B</strong> PostgreSQL backend (not Google Cloud Firestore), isolated behind authenticated Edge Functions with per-user Row Level Security and device limits. Messages are encrypted in transit over TLS and wrapped in an authenticated cryptographic envelope with Trust-On-First-Use (TOFU) peer signing-key pinning stored encrypted on your device. Full Double Ratchet forward secrecy and a user-facing QR safety-number screen remain on our roadmap.
+        </p>
+      </section>
+
+      <hr className="border-neutral-200/80 my-6" />
+
+      {/* 9. Sub-Processors */}
+      <section id="third-parties" className="scroll-mt-24 space-y-3">
+        <h2 className="text-base sm:text-lg font-bold text-neutral-900 font-display">
+          9. Infrastructure &amp; Sub-Processors
+        </h2>
+        <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
+          We rely on the following service providers to operate TidBit:
         </p>
         <ul className="space-y-2 text-xs sm:text-[13px] text-neutral-700">
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Supabase Inc.:</strong> Primary database (PostgreSQL with Row Level Security), authentication provider, and serverless Edge Functions.</span>
+            <span><strong>Supabase Inc. (Project A — Core Platform):</strong> User authentication, primary PostgreSQL database with RLS, Storage buckets, and serverless Edge Functions.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Google Cloud Platform & Firebase:</strong> Real-time messaging infrastructure (Cloud Firestore) for mutual student chat, presence state, and crash reporting (Firebase Crashlytics).</span>
+            <span><strong>Supabase Inc. (Project B — Messaging):</strong> Dedicated database and Edge Functions for direct community chat delivery and inbox routing.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Cloudinary Ltd.:</strong> Encrypted cloud storage and dynamic CDN delivery for user-generated educational video reels and profile imagery.</span>
+            <span><strong>Neon Inc.:</strong> Serverless PostgreSQL storing the BookNest digital library catalog and reading metadata, accessed solely via our authenticated Supabase Edge Function proxy.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Neon Inc. & Unreal Speech:</strong> High-performance serverless SQL for the BookNest digital library and neural speech synthesis for literary audiobooks.</span>
+            <span><strong>Cloudinary Ltd.:</strong> Signed media uploads, optimization, and CDN delivery for videos, images, avatars, and uploaded report screenshots.</span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
+            <span><strong>Google LLC &amp; Firebase:</strong> Google Sign-In (Credential Manager), Firebase Analytics (Consent Mode v2, ads permanently denied, OFF for under-18), Firebase Crashlytics (toggleable), and YouTube Data API (in-app music search via Edge Function).</span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
+            <span><strong>Mistral AI:</strong> LLM inference for the Bud AI Study Assistant via our Edge Function gateway.</span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
+            <span><strong>Deepgram Inc.:</strong> Neural speech-to-text for live voice coaching and text-to-speech narration for BookNest audiobooks.</span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
+            <span><strong>Tavily:</strong> Optional web-search grounding for Bud AI study answers.</span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
+            <span><strong>Resend:</strong> Transactional and admin action/report notification emails triggered by Edge Functions.</span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
+            <span><strong>Brevo:</strong> Website beta waitlist contact management and signup confirmation emails (landing page only).</span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
+            <span><strong>GitHub Inc. (GitHub Releases):</strong> Hosting downloadable beta APK releases and checksums.</span>
           </li>
         </ul>
       </section>
 
       <hr className="border-neutral-200/80 my-6" />
 
-      {/* 9. Zero Ad Trackers */}
-      <section id="no-tracking" className="scroll-mt-24 space-y-3">
+      {/* 10. Affiliate Links */}
+      <section id="affiliate" className="scroll-mt-24 space-y-3">
         <h2 className="text-base sm:text-lg font-bold text-neutral-900 font-display">
-          9. Zero Ad Trackers & Data Brokers
+          10. Affiliate Links &amp; Zero Ad Tracking
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          TidBit contains no Google Ads, Facebook Pixel, tracking beacons, cross-site cookies, or monetization telemetry. We do not participate in real-time bidding (RTB) auctions, data exchanges, or cross-device fingerprinting.
+          Certain external bookstore links inside BookNest include an Amazon Associates affiliate tag (<code>tag=tidbit-20</code>). If you tap one of these links and choose to purchase a physical or digital book on Amazon, TidBit may earn a small referral commission at no extra cost to you. External sites are governed by their own privacy policies.
+        </p>
+        <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
+          Aside from those explicitly outbound bookstore links, TidBit runs zero in-app ads, zero cross-app trackers, and zero retargeting pixels.
         </p>
       </section>
 
       <hr className="border-neutral-200/80 my-6" />
 
-      {/* 10. Children's Privacy */}
+      {/* 11. Children's Privacy */}
       <section id="children" className="scroll-mt-24 space-y-3">
         <h2 className="text-base sm:text-lg font-bold text-neutral-900 font-display">
-          10. Children's Privacy (COPPA & Global Standards)
+          11. Students &amp; Children's Privacy (13+ / DPDP / GDPR)
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          TidBit is designed for lifelong learners and students aged 13 and older (or 16 in the European Economic Area). We do not knowingly collect personal information from children under 13 without verifiable parental or school consent. If you believe a child under 13 has registered an account without proper consent, contact us immediately at <a href="mailto:connect.tidbit@gmail.com" className="underline hover:text-black">connect.tidbit@gmail.com</a>, and we will promptly purge the account and associated records.
+          TidBit is intended strictly for learners aged <strong>13 and older</strong>. We do not knowingly collect personal data from children under 13. Accounts determined to belong to someone under 13 are blocked from telemetry and subject to prompt deletion upon verification.
         </p>
+        <ul className="space-y-2 text-xs sm:text-[13px] text-neutral-700">
+          <li className="flex items-start gap-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
+            <span><strong>India (DPDP Act, 2023 &amp; 2025 Rules):</strong> Indian law defines anyone under 18 as a child. In compliance with Section 9(3), TidBit automatically disables usage analytics, behavioral monitoring, and all advertising signals for every user aged 13–17 (and users whose age tier is unknown). Prior to full enforcement on May 13, 2027, we are rolling out verifiable parental/guardian consent (Rule 10, e.g., DigiLocker-compatible verification) for Indian users under 18.</span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
+            <span><strong>EEA / UK (GDPR):</strong> Where member-state age of digital consent exceeds 13 (up to 16), parental authorization is required. Usage analytics require prior opt-in consent and are never enabled by default.</span>
+          </li>
+        </ul>
       </section>
 
       <hr className="border-neutral-200/80 my-6" />
 
-      {/* 11. Your Privacy Rights */}
+      {/* 12. Your Rights */}
       <section id="rights" className="scroll-mt-24 space-y-3">
         <h2 className="text-base sm:text-lg font-bold text-neutral-900 font-display">
-          11. Your Privacy Rights (GDPR, CCPA/CPRA & India DPDP)
+          12. Your Privacy Rights &amp; Data Controls
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          Regardless of your jurisdiction, TidBit grants full self-service data sovereignty directly within the application:
+          Subject to applicable law (India DPDP Act, GDPR, CCPA/CPRA), you may exercise the following rights:
         </p>
-        <ul className="space-y-2.5 text-xs sm:text-[13px] text-neutral-700">
+        <ul className="space-y-2 text-xs sm:text-[13px] text-neutral-700">
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Right to Access & Data Portability:</strong> You can export a comprehensive machine-readable JSON archive of your personal profile, posts, comments, bookmarks, and account records directly via <em>Settings &rarr; Export My Data</em>.</span>
+            <span><strong>Access &amp; Portability:</strong> Export a machine-readable JSON copy of your profile, posts, comments, follows, saved items, and session metadata via <em>Settings &rarr; Export My Data</em>.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Right to Rectification:</strong> You can modify your display name, username, bio, avatar, and date of birth at any time in <em>Edit Profile</em>.</span>
+            <span><strong>Rectification:</strong> Update your display name, username, bio, avatar, and date of birth via <em>Edit Profile</em>.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Right to Erasure ("Right to Be Forgotten"):</strong> You can request immediate account deletion directly within the mobile app (<em>Settings &rarr; Account Deletion</em>). All identifiers, media files, and database records are permanently deleted following a 30-day grace period.</span>
+            <span><strong>Withdraw Consent:</strong> Toggle Usage Analytics (18+ only) and Crash Diagnostics anytime in <em>Settings &rarr; Data &amp; Privacy</em>, or adjust notification/privacy settings.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Right to Withdraw Consent:</strong> You can adjust social privacy levels (Public, Followers Only, Private) and notification preferences at any time.</span>
+            <span><strong>Erasure / Deletion:</strong> Request deletion in-app via <em>Settings &rarr; Delete Account</em>, or submit a web deletion request by emailing our privacy contact listed below (dedicated web deletion page placeholder: <code>[https://your-domain.example/delete-account]</code>).</span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
+            <span><strong>Blocking &amp; Reporting:</strong> Block or report users directly inside community chat or user profiles.</span>
           </li>
         </ul>
       </section>
 
       <hr className="border-neutral-200/80 my-6" />
 
-      {/* 12. Data Retention */}
+      {/* 13. Retention */}
       <section id="retention" className="scroll-mt-24 space-y-3">
         <h2 className="text-base sm:text-lg font-bold text-neutral-900 font-display">
-          12. Data Retention Schedules & Scheduled Erasure
+          13. Data Retention &amp; Account Deletion
         </h2>
-        <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          We maintain strict retention schedules and automated database cleanup routines:
-        </p>
-        <ul className="space-y-2.5 text-xs sm:text-[13px] text-neutral-700">
+        <ul className="space-y-2 text-xs sm:text-[13px] text-neutral-700">
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Authentication & Device Security Logs:</strong> Retained for <strong>90 days</strong> strictly for multi-device intrusion detection and fraud prevention, after which records are automatically pruned.</span>
+            <span><strong>Account &amp; Learning Content:</strong> Retained while your account remains active or until deleted by you.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Content & Study Artifacts:</strong> Stored for as long as your account remains active. When you delete a post, reel, or comment, it is purged immediately.</span>
+            <span><strong>Device Session &amp; IP Logs:</strong> Retained for up to 90 days for account-security auditing and intrusion prevention, subject to scheduled retention cleanup jobs.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Account Deletion (30-Day Grace Period):</strong> Initiating account deletion places your account in a 30-day pending status (during which your profile is hidden). Signing in cancels the request; once 30 days lapse, all database records, storage blobs, and authentication identities are permanently and irreversibly destroyed.</span>
+            <span><strong>Deletion Grace Period:</strong> When you initiate account deletion, your request is recorded with a <strong>30-day grace period</strong> so accidental requests can be cancelled by signing back in. After 30 days, account records, media objects, and authentication identities are scheduled for permanent purge (we also honour manual accelerated deletion requests via our privacy contact).</span>
           </li>
         </ul>
       </section>
 
       <hr className="border-neutral-200/80 my-6" />
 
-      {/* 13. Security Safeguards */}
+      {/* 14. Security Safeguards */}
       <section id="security" className="scroll-mt-24 space-y-3">
         <h2 className="text-base sm:text-lg font-bold text-neutral-900 font-display">
-          13. Security Safeguards & Isolation Standards
+          14. Security Safeguards
         </h2>
-        <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          TidBit implements defense-in-depth security engineering:
-        </p>
-        <ul className="space-y-2.5 text-xs sm:text-[13px] text-neutral-700">
+        <ul className="space-y-2 text-xs sm:text-[13px] text-neutral-700">
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Database Row-Level Security (RLS):</strong> Our database layer strictly enforces PostgreSQL Row Level Security. All anonymous read access to sensitive user tables is revoked. Authenticated users can only read or modify their own authorized records.</span>
+            <span><strong>Authenticated Edge Gateways:</strong> Third-party database, AI, voice, search, music, and media-signing secrets live server-side in Supabase Edge Function secrets — never shipped inside the Android APK.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Encryption Everywhere:</strong> All data in transit is protected with TLS 1.3 encryption. Data at rest is protected with AES-256 storage volume encryption.</span>
+            <span><strong>Database Access Controls:</strong> PostgreSQL Row Level Security (RLS), column-protection triggers, and least-privilege RPCs restrict users strictly to authorized records.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Signed Media Uploads:</strong> Media uploads require cryptographically signed upload tokens generated by serverless edge functions; client applications never possess master cloud storage secrets.</span>
+            <span><strong>Transport &amp; Release Hardening:</strong> All API traffic uses HTTPS/TLS. Production Android builds strip debug HTTP/request loggers and exclude sensitive local files from device backups.</span>
           </li>
         </ul>
       </section>
 
       <hr className="border-neutral-200/80 my-6" />
 
-      {/* 14. Policy Revisions */}
+      {/* 15. Policy Revisions */}
       <section id="updates" className="scroll-mt-24 space-y-3">
         <h2 className="text-base sm:text-lg font-bold text-neutral-900 font-display">
-          14. Policy Revisions & Notifications
+          15. Policy Revisions
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          We may update this Privacy Policy from time to time to reflect product enhancements or regulatory developments. When material changes occur, we will notify you through an in-app notice or via your registered email address prior to the changes taking effect. Continued use of TidBit following notification constitutes acceptance of the revised policy.
+          We may update this Privacy Policy as features evolve or legal requirements change. Material updates will be communicated in-app or by email before taking effect, with the revised effective date shown at the top of this page.
         </p>
       </section>
 
       <hr className="border-neutral-200/80 my-6" />
 
-      {/* 15. Contact Information */}
+      {/* 16. Contact & Grievance Officer */}
       <section id="contact" className="scroll-mt-24 space-y-3">
         <h2 className="text-base sm:text-lg font-bold text-neutral-900 font-display">
-          15. Contact Information & Data Protection
+          16. Contact &amp; Grievance Officer
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          For privacy inquiries, data subject access requests (DSAR), or questions regarding our information practices, you may contact our privacy team:
+          For privacy requests, Data Subject Access Requests (DSAR), deletion requests, or DPDP grievance redressal:
         </p>
-        <p className="text-xs sm:text-[13px] text-neutral-800 font-medium pt-1">
-          Email: <a href="mailto:connect.tidbit@gmail.com" className="underline hover:text-black">connect.tidbit@gmail.com</a>
-        </p>
+        <div className="rounded-lg bg-neutral-50 border border-neutral-200/80 p-3.5 space-y-1 text-xs sm:text-[13px] text-neutral-800">
+          <p><strong>Data Fiduciary / Legal Entity:</strong> [Legal Entity Name — fill before public launch]</p>
+          <p><strong>Grievance Officer (India DPDP Act):</strong> [Grievance Officer Full Name — fill before public launch]</p>
+          <p><strong>Address:</strong> [Registered Business / Postal Address — fill before public launch]</p>
+          <p>
+            <strong>Dedicated Privacy Email:</strong> [privacy@your-domain.example] (Current beta contact:{" "}
+            <a href="mailto:connect.tidbit@gmail.com" className="underline hover:text-black">connect.tidbit@gmail.com</a>)
+          </p>
+        </div>
       </section>
     </LegalLayout>
   );

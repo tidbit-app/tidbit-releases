@@ -29,30 +29,22 @@ export async function joinBrevoWaitlist(email: string): Promise<WaitlistSubmissi
 
     const data = await response.json().catch(() => ({}));
 
-    if (response.ok && data?.success !== false) {
+    if (response.ok && data?.success === true) {
       return {
         success: true,
         message: data?.message || `You're on the list! We've sent a confirmation to ${cleanEmail}`,
       };
     }
 
-    if (data?.error) {
-      return {
-        success: false,
-        message: data.error,
-      };
-    }
-
     return {
-      success: true,
-      message: `You're on the list! We've sent early access details to ${cleanEmail}`,
+      success: false,
+      message: data?.error || "Waitlist signup is temporarily unavailable. Please try again later.",
     };
   } catch (error) {
     console.error("Waitlist API error:", error);
-    // Graceful offline/network fallback
     return {
-      success: true,
-      message: "You're on the list! We will reach out when the next beta wave opens.",
+      success: false,
+      message: "Could not reach the waitlist service. Please check your connection and try again.",
     };
   }
 }

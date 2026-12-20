@@ -23,25 +23,36 @@ function brevoDevMiddleware(env) {
 
         req.on('end', async () => {
           try {
-            const { email } = JSON.parse(body || '{}');
+            let parsed;
+            try {
+              parsed = JSON.parse(body || '{}');
+            } catch {
+              res.statusCode = 400;
+              res.setHeader('Content-Type', 'application/json');
+              res.end(JSON.stringify({ error: 'Invalid JSON request body' }));
+              return;
+            }
+            const email = String(parsed?.email || '').trim().toLowerCase();
             if (!email) {
               res.statusCode = 400;
+              res.setHeader('Content-Type', 'application/json');
               res.end(JSON.stringify({ error: 'Email is required' }));
               return;
             }
 
-            const apiKey = env.VITE_BREVO_API_KEY || env.BREVO_API_KEY;
-            const listId = Number(env.VITE_BREVO_LIST_ID || env.BREVO_LIST_ID || 2);
-            const senderEmail = env.VITE_BREVO_SENDER_EMAIL || env.BREVO_SENDER_EMAIL || 'ud440694@gmail.com';
+            const apiKey = env.BREVO_API_KEY;
+            const listId = Number(env.BREVO_LIST_ID || 2);
+            const senderEmail = env.BREVO_SENDER_EMAIL;
 
-            if (!apiKey) {
+            if (!apiKey || !senderEmail) {
               res.statusCode = 500;
-              res.end(JSON.stringify({ error: 'Brevo API key missing' }));
+              res.setHeader('Content-Type', 'application/json');
+              res.end(JSON.stringify({ error: 'Email service configuration error (set BREVO_API_KEY and BREVO_SENDER_EMAIL).' }));
               return;
             }
 
             // 1. Add contact to Brevo list
-            await fetch('https://api.brevo.com/v3/contacts', {
+            const contactRes = await fetch('https://api.brevo.com/v3/contacts', {
               method: 'POST',
               headers: {
                 Accept: 'application/json',
@@ -59,8 +70,15 @@ function brevoDevMiddleware(env) {
               }),
             });
 
+            if (!contactRes.ok && contactRes.status !== 204 && contactRes.status !== 400) {
+              res.statusCode = 502;
+              res.setHeader('Content-Type', 'application/json');
+              res.end(JSON.stringify({ error: 'Failed to add contact to waitlist.' }));
+              return;
+            }
+
             // 2. Send confirmation email using verified sender
-            await fetch('https://api.brevo.com/v3/smtp/email', {
+            const emailRes = await fetch('https://api.brevo.com/v3/smtp/email', {
               method: 'POST',
               headers: {
                 Accept: 'application/json',
@@ -98,6 +116,13 @@ function brevoDevMiddleware(env) {
               }),
             });
 
+            if (!emailRes.ok) {
+              res.statusCode = 502;
+              res.setHeader('Content-Type', 'application/json');
+              res.end(JSON.stringify({ error: 'Failed to send confirmation email.' }));
+              return;
+            }
+
             res.statusCode = 200;
             res.setHeader('Content-Type', 'application/json');
             res.end(
@@ -128,7 +153,7 @@ function brevoDevMiddleware(env) {
         const stat = fs.statSync(apkPath);
         res.writeHead(200, {
           'Content-Type': 'application/vnd.android.package-archive',
-          'Content-Disposition': 'attachment; filename="tidbit-v2.1.0.apk"',
+          'Content-Disposition': 'attachment; filename="tidbit-v2.1.4.apk"',
           'Content-Length': stat.size,
         });
 

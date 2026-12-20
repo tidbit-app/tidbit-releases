@@ -9,7 +9,12 @@ export default async function handler(req, res) {
   }
 
   try {
-    const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
+    let body;
+    try {
+      body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
+    } catch {
+      return res.status(400).json({ error: 'Invalid JSON request body.' });
+    }
     const email = (body?.email || '').trim().toLowerCase();
 
     // 1. Strict Validation
@@ -18,13 +23,13 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Please enter a valid email address.' });
     }
 
-    // 2. Read server-side credentials
-    const apiKey = process.env.BREVO_API_KEY || process.env.VITE_BREVO_API_KEY;
-    const listId = Number(process.env.BREVO_LIST_ID || process.env.VITE_BREVO_LIST_ID || 2);
-    const senderEmail = process.env.BREVO_SENDER_EMAIL || process.env.VITE_BREVO_SENDER_EMAIL || 'ud440694@gmail.com';
+    // 2. Read server-side credentials only (never VITE_* client-prefixed vars)
+    const apiKey = process.env.BREVO_API_KEY;
+    const listId = Number(process.env.BREVO_LIST_ID || 2);
+    const senderEmail = process.env.BREVO_SENDER_EMAIL;
 
-    if (!apiKey) {
-      console.error('Server Configuration Error: BREVO_API_KEY is not defined.');
+    if (!apiKey || !senderEmail) {
+      console.error('Server Configuration Error: BREVO_API_KEY or BREVO_SENDER_EMAIL is not defined.');
       return res.status(500).json({ error: 'Email service configuration error.' });
     }
 
@@ -49,7 +54,8 @@ export default async function handler(req, res) {
 
     if (!contactRes.ok && contactRes.status !== 204 && contactRes.status !== 400) {
       const errData = await contactRes.json().catch(() => ({}));
-      console.warn('Brevo contact warning:', errData);
+      console.error('Brevo contact error:', contactRes.status, errData);
+      return res.status(502).json({ error: 'Could not register your email right now. Please try again later.' });
     }
 
     // 4. Send Confirmation Email via Verified Sender
@@ -93,7 +99,8 @@ export default async function handler(req, res) {
 
     if (!emailRes.ok) {
       const emailErr = await emailRes.json().catch(() => ({}));
-      console.error('Brevo SMTP error:', emailErr);
+      console.error('Brevo SMTP error:', emailRes.status, emailErr);
+      return res.status(502).json({ error: 'Waitlist signup could not send confirmation email. Please try again later.' });
     }
 
     return res.status(200).json({
