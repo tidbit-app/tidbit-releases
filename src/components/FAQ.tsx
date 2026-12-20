@@ -9,10 +9,10 @@ interface FAQItem {
 const faqs: FAQItem[] = [
   {
     q: "What makes TidBit different from traditional video apps?",
-    a: "Traditional platforms rely on hyper-stimulating algorithms tuned for maximum ad impressions. TidBit replaces doomscrolling with vetted 60-second micro-lessons, synchronized active recall checks with Bud AI, and a serene digital library — completely free of commercial advertisements and clickbait.",
+    a: "Traditional platforms rely on hyper-stimulating algorithms tuned for maximum ad impressions. TidBit replaces doomscrolling with vetted 60-second micro-lessons, synchronized active recall checks with Tid AI, and a serene digital library — completely free of commercial advertisements and clickbait.",
   },
   {
-    q: "How does Bud AI help convert video watching into real retention?",
+    q: "How does Tid AI help convert video watching into real retention?",
     a: "Passive video watching leads to the 'illusion of competence.' Bud analyzes the exact lesson transcript in real time to generate interactive 3-question checks, concept flashcards, and step-by-step explanations, ensuring what you learn is transferred into long-term working memory.",
   },
   {

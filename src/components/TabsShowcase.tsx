@@ -23,7 +23,7 @@ const modules: TabItem[] = [
   },
   {
     id: "bud",
-    title: "Bud AI Assistant",
+    title: "Tid AI Assistant",
     badge: "Context-Aware Tutor",
     headline: "Instant Quizzes & Concept Checks for Every Reel",
     description:

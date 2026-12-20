@@ -15,7 +15,7 @@ const screenImageMap: Record<ScreenType, { src: string; alt: string }> = {
   },
   bud: {
     src: assetUrl("/images/screen-bud.jpg"),
-    alt: "TidBit Bud AI Tutor - Context-aware interactive concept check",
+    alt: "TidBit Tid AI Tutor - Context-aware interactive concept check",
   },
   books: {
     src: assetUrl("/images/screen-books.jpg"),

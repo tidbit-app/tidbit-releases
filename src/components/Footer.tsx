@@ -45,7 +45,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 Shorts Feed
               </a>
               <a href="#showcase" className="hover:text-neutral-900 transition-colors">
-                Bud AI Tutor
+                Tid AI Tutor
               </a>
               <a href="#showcase" className="hover:text-neutral-900 transition-colors">
                 BookNest Library

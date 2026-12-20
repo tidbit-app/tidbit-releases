@@ -20,7 +20,7 @@ const cards: FeatureCard[] = [
     description:
       "Bud analyzes the current lesson in real time to generate interactive concept checks, flashcards, and step-by-step breakdowns on demand.",
     image: "/images/bud-ai.jpg",
-    alt: "Bud AI Study Tutor Mascot",
+    alt: "Tid AI Study Tutor Mascot",
   },
   {
     title: "BookNest & Audiobooks",
