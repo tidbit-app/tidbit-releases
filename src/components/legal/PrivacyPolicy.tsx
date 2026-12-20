@@ -227,7 +227,10 @@ export function PrivacyPolicy({ onBackToHome }: PrivacyPolicyProps) {
           8. Community Chat &amp; Direct Messaging
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          Direct messages between learners are delivered over dedicated encrypted backend infrastructure with strict per-account access controls. Messages and attachments are protected with end-to-end cryptographic wrapping and device key verification to help guard against tampering.
+          Direct messages and attachments between learners are delivered over encrypted HTTPS connections and stored on dedicated, access-controlled chat infrastructure separate from your main profile data. Each message is individually encrypted and signed to help protect against tampering and unauthorized access.
+        </p>
+        <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
+          To keep your message history available if you reinstall TidBit or sign in on a new device, your messaging key is securely backed up in encrypted form on our isolated chat server and restored automatically only after your account signs in. Because of this automatic recovery, TidBit direct messages operate with encrypted cloud-synced storage rather than zero-knowledge, device-only end-to-end encryption.
         </p>
       </section>
 
