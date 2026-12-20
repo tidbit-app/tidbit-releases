@@ -8,17 +8,17 @@ interface TermsOfServiceProps {
 const termsSections = [
   { id: "intro", title: "1. Introduction & Acceptance" },
   { id: "services", title: "2. Services Provided" },
-  { id: "eligibility", title: "3. Eligibility, Students (13+) & Accounts" },
-  { id: "bud-disclaimer", title: "4. Bud AI & Voice Tutor Disclaimer" },
-  { id: "ugc", title: "5. User-Generated Content & Licensing" },
+  { id: "eligibility", title: "3. Eligibility & Accounts (13+)" },
+  { id: "ai-disclaimer", title: "4. Tid AI Disclaimer" },
+  { id: "ugc", title: "5. User-Generated Content" },
   { id: "booknest-dmca", title: "6. Digital Library, Affiliates & Copyright" },
   { id: "chat-community", title: "7. Community Guidelines, Reporting & Blocking" },
-  { id: "ip", title: "8. Intellectual Property Rights" },
-  { id: "restrictions", title: "9. Restrictions on Use & Acceptable Use" },
+  { id: "ip", title: "8. Intellectual Property" },
+  { id: "restrictions", title: "9. Acceptable Use & Restrictions" },
   { id: "warranties", title: "10. Disclaimer of Warranties" },
   { id: "liability", title: "11. Limitation of Liability" },
   { id: "termination", title: "12. Termination & Account Deletion" },
-  { id: "disputes", title: "13. Governing Law & Grievance Redressal" },
+  { id: "disputes", title: "13. Governing Law" },
   { id: "contact", title: "14. Contact Information" },
 ];
 
@@ -26,7 +26,7 @@ export function TermsOfService({ onBackToHome }: TermsOfServiceProps) {
   return (
     <LegalLayout
       title="Terms & Conditions"
-      subtitle="The terms governing your access to and use of TidBit applications, websites, and educational tools."
+      subtitle="The terms governing your access to and use of TidBit, our website, and our educational tools."
       effectiveDate="Effective Date: 20th December, 2026"
       sections={termsSections}
       onBackToHome={onBackToHome}
@@ -37,10 +37,7 @@ export function TermsOfService({ onBackToHome }: TermsOfServiceProps) {
           1. Introduction &amp; Acceptance
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          Welcome to TidBit, operated by <strong>[Legal Entity Name — fill before public launch]</strong> ("TidBit", "we", "our", or "us"). By downloading, installing, registering for, or using the TidBit Android application, website, APIs, or related services (the "Services"), you agree to these Terms &amp; Conditions ("Terms") and our Privacy Policy.
-        </p>
-        <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          If you do not agree with these Terms, please do not use the Services and uninstall the application.
+          Welcome to TidBit ("we", "our", or "us"). By downloading, installing, registering for, or using the TidBit Android app, website, or related educational features (the "Services"), you agree to be bound by these Terms &amp; Conditions and our Privacy Policy. If you do not agree, please stop using the Services and uninstall the app.
         </p>
       </section>
 
@@ -54,23 +51,23 @@ export function TermsOfService({ onBackToHome }: TermsOfServiceProps) {
         <ul className="space-y-2 text-xs sm:text-[13px] text-neutral-700">
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Micro-Lesson Shorts Feed:</strong> Bite-sized educational videos and study content across STEM, humanities, and general knowledge.</span>
+            <span><strong>Micro-Lesson Shorts Feed:</strong> Short-form educational content across science, math, humanities, and general knowledge.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Bud AI &amp; Voice Study Assistant:</strong> Interactive text and voice AI tutoring, quizzes, concept explanations, and optional web-grounded references.</span>
+            <span><strong>Tid AI &amp; Voice Study Assistant:</strong> Interactive text and voice tutoring, explanations, flashcards, and quizzes.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>BookNest Digital Library:</strong> Digital PDF reader, user-imported documents, and neural audiobook narration.</span>
+            <span><strong>BookNest Digital Library:</strong> Digital reading, personal document imports, and audiobook narration.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Educational Apps &amp; Games Hub:</strong> Vocabulary and cognitive micro-drills including Spelling Bee, Wordle, Strands, and Speed Math.</span>
+            <span><strong>Study Games &amp; Tools:</strong> Vocabulary and cognitive drills designed for focused daily practice.</span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 mt-1.5 shrink-0" />
-            <span><strong>Community Chat:</strong> Direct peer messaging and voice notes between connected learners.</span>
+            <span><strong>Community Chat:</strong> Direct messaging and voice notes between connected learners.</span>
           </li>
         </ul>
       </section>
@@ -80,28 +77,25 @@ export function TermsOfService({ onBackToHome }: TermsOfServiceProps) {
       {/* 3. Eligibility */}
       <section id="eligibility" className="scroll-mt-24 space-y-3">
         <h2 className="text-base sm:text-lg font-bold text-neutral-900 font-display">
-          3. Eligibility, Students (13+) &amp; Accounts
+          3. Eligibility &amp; Accounts (13+)
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          You must be at least <strong>13 years old</strong> to create or use a TidBit account (or older where required by local law, such as 16 in certain EEA member states unless parental consent is provided). Children under 13 are not permitted to register.
+          You must be at least <strong>13 years old</strong> to create or use a TidBit account (or older where required by local law, unless a parent or guardian provides consent). Children under 13 are not permitted to register. If you are aged <strong>13–17</strong>, you should review these Terms with a parent or legal guardian and obtain their permission before using TidBit.
         </p>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          If you are aged <strong>13–17</strong>, you must review these Terms with a parent or legal guardian and obtain their permission before using TidBit. In accordance with India's DPDP Act, 2023, analytics and behavioral tracking remain disabled automatically for under-18 users.
-        </p>
-        <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          You are responsible for safeguarding your login credentials, providing accurate date-of-birth information for age-appropriate protections, and notifying us promptly of unauthorized account access.
+          You are responsible for keeping your login credentials secure, providing an accurate date of birth for age-appropriate privacy protections, and notifying us promptly if you suspect unauthorized access to your account.
         </p>
       </section>
 
       <hr className="border-neutral-200/80 my-6" />
 
-      {/* 4. Bud AI Disclaimer */}
-      <section id="bud-disclaimer" className="scroll-mt-24 space-y-3">
+      {/* 4. Tid AI Disclaimer */}
+      <section id="ai-disclaimer" className="scroll-mt-24 space-y-3">
         <h2 className="text-base sm:text-lg font-bold text-neutral-900 font-display">
-          4. Bud AI &amp; Voice Tutor Disclaimer
+          4. Tid AI Disclaimer
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          Bud AI and voice study responses are generated automatically using third-party AI and speech models (Mistral AI, Deepgram, and optional Tavily web search). AI outputs may occasionally contain inaccuracies or omissions. They do not constitute legal, medical, financial, or certified exam-authority advice — always verify critical facts against authoritative textbooks or educators.
+          Tid AI responses and voice coaching are generated automatically to support studying and concept review. Because automated answers can occasionally contain mistakes or omissions, Tid AI should not be treated as legal, medical, financial, or official exam-authority advice. Always double-check critical facts against textbooks or qualified educators.
         </p>
       </section>
 
@@ -110,10 +104,10 @@ export function TermsOfService({ onBackToHome }: TermsOfServiceProps) {
       {/* 5. UGC */}
       <section id="ugc" className="scroll-mt-24 space-y-3">
         <h2 className="text-base sm:text-lg font-bold text-neutral-900 font-display">
-          5. User-Generated Content &amp; Licensing
+          5. User-Generated Content
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          You retain ownership of original educational reels, notes, and comments you create. By posting public content on TidBit, you grant us a non-exclusive, worldwide, royalty-free license to host, transcode, store, and display that content solely to operate and improve the Services. You represent that you have all necessary rights to any PDF, image, audio, or video you upload.
+          You retain ownership of original educational reels, notes, and comments you create. When you post public content on TidBit, you grant us a non-exclusive, worldwide, royalty-free license to host, process, and display that content solely to operate the Services. You confirm that you have the necessary rights to any media or documents you upload.
         </p>
       </section>
 
@@ -125,12 +119,11 @@ export function TermsOfService({ onBackToHome }: TermsOfServiceProps) {
           6. Digital Library, Affiliates &amp; Copyright
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          BookNest hosts catalog metadata, public-domain or open-access works, and user-imported local PDFs. Some outbound bookstore purchase links include an Amazon Associates affiliate tag (<code>tag=tidbit-20</code>), which may earn TidBit a small commission at no extra cost to you.
+          BookNest provides access to curated reading metadata, open or public-domain literature, and documents you choose to import. Certain outbound bookstore links are Amazon affiliate links that may earn TidBit a small referral commission at no extra cost to you.
         </p>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          To submit a copyright or DMCA takedown notice, email our designated contact at{" "}
-          <a href="mailto:connect.tidbit@gmail.com" className="underline hover:text-black">connect.tidbit@gmail.com</a>{" "}
-          (or <code>[legal@your-domain.example]</code>) with proof of ownership, the specific item or URL, and your contact details.
+          If you believe any content on TidBit infringes your copyright, send a takedown notice with proof of ownership and the item details to{" "}
+          <a href="mailto:connect.tidbit@gmail.com" className="underline hover:text-black">connect.tidbit@gmail.com</a>.
         </p>
       </section>
 
@@ -142,7 +135,7 @@ export function TermsOfService({ onBackToHome }: TermsOfServiceProps) {
           7. Community Guidelines, Reporting &amp; Blocking
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          TidBit enforces zero tolerance for harassment, bullying, hate speech, sexual exploitation or abuse, self-harm encouragement, spam, or illegal content in public posts, comments, or direct chat. You may report abusive accounts/content or block users directly from chat conversations and user profiles. We reserve the right to remove offending content and suspend or terminate violating accounts.
+          Harassment, bullying, hate speech, sexual exploitation or abuse, self-harm encouragement, spam, and illegal content are strictly prohibited across posts, comments, and direct messages. You can report content/users or block accounts directly inside the app. We may remove violating content and suspend or terminate offending accounts.
         </p>
       </section>
 
@@ -151,22 +144,22 @@ export function TermsOfService({ onBackToHome }: TermsOfServiceProps) {
       {/* 8. Intellectual Property */}
       <section id="ip" className="scroll-mt-24 space-y-3">
         <h2 className="text-base sm:text-lg font-bold text-neutral-900 font-display">
-          8. Intellectual Property Rights
+          8. Intellectual Property
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          The TidBit name, logo, visual design system, software code, and original compilations remain the intellectual property of TidBit and its licensors. Except as permitted by law, you may not copy, resell, or redistribute the Services without written permission.
+          The TidBit name, branding, interface design, software, and original compilations belong to TidBit and its licensors. Except where allowed by law, you may not copy, redistribute, or resell the Services without permission.
         </p>
       </section>
 
       <hr className="border-neutral-200/80 my-6" />
 
-      {/* 9. Restrictions & AUP */}
+      {/* 9. Restrictions */}
       <section id="restrictions" className="scroll-mt-24 space-y-3">
         <h2 className="text-base sm:text-lg font-bold text-neutral-900 font-display">
-          9. Restrictions on Use &amp; Acceptable Use
+          9. Acceptable Use &amp; Restrictions
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          You agree not to scrape, automate abuse, circumvent authentication/rate limits, probe databases or APIs without authorization, distribute malware, upload infringing or harmful material, or attempt to bypass age-tier protections.
+          You agree not to scrape data, automate abuse, bypass authentication or rate limits, attempt unauthorized access to backend systems, distribute malware, upload harmful or infringing files, or circumvent age-based privacy protections.
         </p>
       </section>
 
@@ -178,7 +171,7 @@ export function TermsOfService({ onBackToHome }: TermsOfServiceProps) {
           10. Disclaimer of Warranties
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          During beta and general availability, the Services are provided "AS IS" and "AS AVAILABLE" without express or implied warranties, including uninterrupted uptime, error-free software, or exam outcomes.
+          TidBit is provided on an "AS IS" and "AS AVAILABLE" basis without warranties of uninterrupted availability, error-free operation, or specific academic or exam results.
         </p>
       </section>
 
@@ -190,7 +183,7 @@ export function TermsOfService({ onBackToHome }: TermsOfServiceProps) {
           11. Limitation of Liability
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          To the maximum extent permitted by applicable law, TidBit and its contributors shall not be liable for indirect, incidental, special, consequential, or punitive damages arising from your use of or inability to use the Services.
+          To the maximum extent permitted by applicable law, TidBit and its developer shall not be liable for indirect, incidental, special, consequential, or punitive damages arising from your use of or inability to use the Services.
         </p>
       </section>
 
@@ -202,7 +195,7 @@ export function TermsOfService({ onBackToHome }: TermsOfServiceProps) {
           12. Termination &amp; Account Deletion
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          You may request account deletion anytime via <em>Settings &rarr; Delete Account</em>. Deletion requests enter a <strong>30-day grace period</strong> so accidental requests can be cancelled by signing back in; after 30 days, account records, media blobs, and authentication identities are scheduled for permanent purge. We may also suspend or terminate accounts that violate these Terms or pose a safety/security risk.
+          You may request account deletion anytime in <em>Settings &rarr; Delete Account</em>. Your account enters a <strong>30-day grace period</strong> so accidental requests can be cancelled by signing back in, after which your account and associated data are scheduled for permanent removal. We may also suspend or terminate accounts that violate these Terms.
         </p>
       </section>
 
@@ -211,10 +204,10 @@ export function TermsOfService({ onBackToHome }: TermsOfServiceProps) {
       {/* 13. Governing Law */}
       <section id="disputes" className="scroll-mt-24 space-y-3">
         <h2 className="text-base sm:text-lg font-bold text-neutral-900 font-display">
-          13. Governing Law &amp; Grievance Redressal
+          13. Governing Law
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          These Terms are governed by the laws of <strong>[Jurisdiction / Country &amp; State — e.g., India, courts at City — fill before public launch]</strong>, without limiting mandatory consumer or data-protection rights in your country of residence. Disputes should first be raised informally with our support/grievance contact so we can resolve them in good faith.
+          These Terms are governed by the laws of India, without limiting any mandatory consumer or data-protection rights in your country of residence. Please contact us first so we can try to resolve any issue amicably.
         </p>
       </section>
 
@@ -226,11 +219,11 @@ export function TermsOfService({ onBackToHome }: TermsOfServiceProps) {
           14. Contact Information
         </h2>
         <p className="text-xs sm:text-[13px] leading-relaxed text-neutral-700">
-          Legal inquiries, copyright notices, or beta support requests may be directed to:
+          For support, copyright notices, or questions regarding these Terms, contact us at:
         </p>
         <p className="text-xs sm:text-[13px] text-neutral-800 font-medium pt-1">
-          [legal@your-domain.example] (Current beta contact:{" "}
-          <a href="mailto:connect.tidbit@gmail.com" className="underline hover:text-black">connect.tidbit@gmail.com</a>)
+          Email:{" "}
+          <a href="mailto:connect.tidbit@gmail.com" className="underline hover:text-black">connect.tidbit@gmail.com</a>
         </p>
       </section>
     </LegalLayout>
