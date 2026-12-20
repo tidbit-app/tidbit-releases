@@ -1,0 +1,23 @@
+name: Keep Brevo API Key Active
+
+on:
+  schedule:
+    - cron: '0 9 1 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Brevo account endpoint
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+        run: |
+          if [ -z "$BREVO_API_KEY" ]; then
+            echo "Missing BREVO_API_KEY secret in repository Actions secrets."
+            exit 1
+          fi
+          curl -fsS https://api.brevo.com/v3/account \
+            -H "api-key: $BREVO_API_KEY" \
+            -H "accept: application/json" > /dev/null
+          echo "Brevo API key ping succeeded."
